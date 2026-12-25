@@ -135,6 +135,8 @@ function Get-Versions($repo) {
 # An author takes a plugin off with this topic, or one version with this word in the release's notes (authors.md).
 $optOut = 'no-se2-plugin-list'
 $optOutWord = "(?<![\w-])$optOut(?![\w-])"
+# With this topic only the newest version is shown.
+$newestOnly = 'se2-latest-only'
 $skip = @($settings.skip.PSObject.Properties.Name)
 $same = @{}; foreach ($p in $settings.samePlugin.PSObject.Properties) { $same[$p.Name] = $p.Value }
 $dead = '\bdeprecated\b|\bdiscontinued\b|\bunmaintained\b|no longer (being )?(developed|maintained|supported|updated)' # the author's own description says so
@@ -146,6 +148,7 @@ foreach ($repo in ($found.Keys | Sort-Object)) {
     try {
         $versions = @(Get-Versions $repo)
         foreach ($s in $same.Keys) { if ($same[$s] -eq $repo -and @($found[$s].topics) -notcontains $optOut) { $versions = @(@($versions) + @(Get-Versions $s) | Sort-Object date -Descending) } }
+        if (@($found[$repo].topics) -contains $newestOnly) { $versions = @($versions | Select-Object -First 1) }
         if (-not $versions.Count) { $noDownload++; continue }
         if (-not (Test-PluginCode $repo)) { $notPlugin++; continue }
         $i = $found[$repo]

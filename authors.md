@@ -6,7 +6,9 @@ This list is made from your GitHub page once a day. Change your page, and the li
 
 **Remove one version:** write `no-se2-plugin-list` anywhere in that release's notes.
 
-**Come back:** delete the topic or the word again.
+**Show only your newest version:** add the topic `se2-latest-only` to your project.
+
+**Undo any of these:** delete the topic or the word again.
 
 **Better description:** the list shows the first real paragraph of your readme, up to 300 characters. Start your readme with one or two sentences that say what your plugin does.
 
