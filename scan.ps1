@@ -166,7 +166,7 @@ $day = [datetime]::UtcNow.ToString('yyyy-MM-dd')
 [IO.File]::WriteAllText($json, (ConvertTo-Json ([pscustomobject]@{ updated = $day; note = $note; plugins = $list }) -Depth 8), $utf8)
 
 function ConvertTo-Cell($s) { ($s -replace '\\', '\\' -replace '\|', '\|' -replace '<', '&lt;' -replace '\[', '\[' -replace '\]', '\]') }
-$md = @('# Space Engineers 2 plugin list', '', "$($list.Count) plugins, updated $day. $note", '', '| Plugin | Author | Tags | Version | Date | About |', '|---|---|---|---|---|---|')
+$md = @('# Space Engineers 2 plugin list', '', [IO.File]::ReadAllText((Join-Path $here 'disclaimer.md')).Trim(), '', "$($list.Count) plugins, updated $day.", '', '| Plugin | Author | Tags | Version | Date | About |', '|---|---|---|---|---|---|')
 $html = @()
 foreach ($p in $list) {
     $v = @($p.versions); $date = $v[0].date.Substring(0, 10)

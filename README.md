@@ -1,6 +1,10 @@
 # Space Engineers 2 plugin list
 
-55 plugins, updated 2026-12-25. Found automatically. Not checked, not tested, not endorsed. Plugins run with full access to your PC: use at your own risk.
+This list is generated from a GitHub repository scan. It is not a curated list and is designed only to provide a current list of available plugins for Space Engineers 2. The onus remains on the user to decide if they wish to use the plugin and only if they trust the author. The information and plugins provided belong to the authors as well as any support issues.
+
+This is not made or supported by Keen Software House. You use everything here at your own risk.
+
+55 plugins, updated 2026-12-25.
 
 | Plugin | Author | Tags | Version | Date | About |
 |---|---|---|---|---|---|
