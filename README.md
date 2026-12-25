@@ -70,11 +70,13 @@ Plugin author? See [For plugin authors](#for-plugin-authors): how to remove or i
 
 This list is made from your GitHub page once a day. Change your page, and the list follows at the next scan.
 
-**Remove your plugin:** add the topic `no-se2-plugin-list` to your project (the gear next to "About" on your project's page).
+As a courtesy:
+
+**You may easily remove your plugin:** add the topic `no-se2-plugin-list` to your project (the gear next to "About" on your project's page).
+
+**You may also keep your listing to the most recent version only:** add the topic `se2-latest-only` to your project.
 
 **Remove one version:** write `no-se2-plugin-list` anywhere in that release's notes.
-
-**Show only your newest version:** add the topic `se2-latest-only` to your project.
 
 **Undo any of these:** delete the topic or the word again.
 
