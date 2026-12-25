@@ -1,0 +1,184 @@
+# Finds Space Engineers 2 plugins on GitHub and writes the list (plugins.json, README.md, list.html).
+# Reads public pages only. It never downloads or runs a plugin. Needs a GitHub sign-in in GITHUB_TOKEN.
+# On the list = the game's plugin marker is in the code AND there is a download on the releases page.
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+$here = $PSScriptRoot
+if (-not $env:GITHUB_TOKEN) { Write-Output 'No GITHUB_TOKEN, stopping.'; exit 1 }
+$head = @{ Authorization = "Bearer $($env:GITHUB_TOKEN)"; Accept = 'application/vnd.github+json' }
+$utf8 = New-Object Text.UTF8Encoding $false
+$settings = [IO.File]::ReadAllText((Join-Path $here 'settings.json')) | ConvertFrom-Json
+
+# One request, tried up to 4 times. 404 / 409 (missing, empty project) gives $null.
+function Invoke-GitHub($path, $body) {
+    for ($try = 1; ; $try++) {
+        try {
+            if ($body) { return Invoke-RestMethod "https://api.github.com/$path" -Method Post -Headers $head -UserAgent 'se2-plugin-list' -ContentType 'application/json; charset=utf-8' -Body ([Text.Encoding]::UTF8.GetBytes($body)) }
+            return Invoke-RestMethod "https://api.github.com/$path" -Headers $head -UserAgent 'se2-plugin-list'
+        } catch {
+            $code = 0; if ($_.Exception.Response) { $code = [int]$_.Exception.Response.StatusCode }
+            if ($code -eq 404 -or $code -eq 409) { return $null }
+            if ($try -ge 4) { throw }
+            if ($code -eq 403 -or $code -eq 429) { Start-Sleep -Seconds 65 } else { Start-Sleep -Seconds (3 * $try) }
+        }
+    }
+}
+
+$old = @{}
+$json = Join-Path $here 'plugins.json'
+if (Test-Path $json) { foreach ($p in ([IO.File]::ReadAllText($json) | ConvertFrom-Json).plugins) { $old[$p.project] = $p } }
+
+# 1. Search wide.
+$queries = @(
+    '"space engineers 2" in:name,description,readme'
+    'SpaceEngineers2 in:name,description'
+    'SE2 plugin in:name,description created:>2025-01-01'
+    'SE2 in:name language:C# created:>2025-01-01'
+    'SE2Prototypes in:name,description,readme'
+    'topic:space-engineers-2'
+    'topic:se2-plugin'
+    'topic:se2 created:>2025-01-01'
+)
+# Other SE2 projects by authors who are already on the list.
+$authors = @($old.Values | ForEach-Object { $_.author } | Sort-Object -Unique)
+for ($at = 0; $at -lt $authors.Count; $at += 6) { $queries += 'SE2 in:name ' + (($authors[$at..([Math]::Min($at + 5, $authors.Count - 1))] | ForEach-Object { "user:$_" }) -join ' ') }
+$found = @{}
+foreach ($q in $queries) {
+    $new = 0; $total = 0
+    for ($page = 1; $page -le 10; $page++) {
+        $r = Invoke-GitHub "search/repositories?per_page=100&page=$page&q=$([uri]::EscapeDataString($q))"
+        $total = $r.total_count
+        foreach ($i in $r.items) {
+            if ($i.private -or $i.fork -or $i.archived -or $found.ContainsKey($i.full_name)) { continue }
+            $found[$i.full_name] = $i; $new++
+        }
+        Start-Sleep -Milliseconds 2200
+        if ($page * 100 -ge $total) { break }
+    }
+    Write-Output "search: $q -> $total found, $new new"
+}
+if ($found.Count -lt 50) { Write-Output "Only $($found.Count) projects found, something is wrong. Old list kept."; exit 1 }
+
+# Projects on the last list are always checked again, also when the search misses them today.
+foreach ($repo in @($old.Keys)) {
+    if ($found.ContainsKey($repo)) { continue }
+    $i = Invoke-GitHub "repos/$repo"
+    if ($i -and -not $i.private -and -not $i.archived) { $found[$i.full_name] = $i }
+}
+
+# 2. The game's plugin marker: a class marked IPlugin, in code that uses the Space Engineers 2 (Keen) libraries.
+function Test-PluginCode($repo) {
+    $tree = Invoke-GitHub "repos/$repo/git/trees/HEAD?recursive=1"
+    if (-not $tree) { return $false }
+    $cs = @($tree.tree | Where-Object { $_.type -eq 'blob' -and $_.path -match '\.cs$' -and $_.path -notmatch '(^|/)(bin|obj)/' } | ForEach-Object { $_.path })
+    $cs = @($cs | Where-Object { $_ -match 'plugin|main|entry' }) + @($cs | Where-Object { $_ -notmatch 'plugin|main|entry' })
+    $owner, $name = $repo -split '/', 2
+    $marker = $false; $keen = $false
+    for ($at = 0; $at -lt $cs.Count -and $at -lt 1000; $at += 40) {
+        $n = 0
+        $parts = foreach ($p in $cs[$at..([Math]::Min($at + 39, $cs.Count - 1))]) { "f$n`:object(expression:$(ConvertTo-Json "HEAD:$p" -Compress)){...on Blob{text}}"; $n++ }
+        $gql = "query{repository(owner:""$owner"",name:""$name""){$($parts -join ' ')}}"
+        $r = Invoke-GitHub 'graphql' (ConvertTo-Json @{ query = $gql } -Compress)
+        if (-not $r.data.repository) { throw "code of $repo could not be read" }
+        foreach ($f in $r.data.repository.PSObject.Properties) {
+            $text = $f.Value.text; if (-not $text) { continue }
+            $text = [regex]::Replace($text, '//[^\n]*|/\*[\s\S]*?\*/', '')
+            if (-not $keen -and $text -match '\bKeen\.(VRage|Game2)\b') { $keen = $true }
+            if (-not $marker -and $text -match 'class\s+\w+[^{;]*:\s*[^{;]*\bIPlugin\b') { $marker = $true }
+        }
+        if ($marker -and $keen) { return $true }
+    }
+    return $false
+}
+
+# 3. The first real paragraph of the readme. Junk (version numbers, install steps, rows of links) is passed over.
+function Get-ReadmeText($repo) {
+    $r = Invoke-GitHub "repos/$repo/readme"
+    if (-not $r -or -not $r.content) { return '' }
+    $t = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String(($r.content -replace '\s', ''))).TrimStart([char]0xFEFF) -replace "`r", ''
+    $t = [regex]::Replace($t, '<!--[\s\S]*?-->|```[\s\S]*?```', '')
+    $headings = 0
+    foreach ($b in [regex]::Split($t, '\n\s*\n')) {
+        $b = $b.Trim()
+        while ($b -match '^#{1,6}\s[^\n]*') { $headings++; $b = $b.Substring($matches[0].Length).Trim() }
+        if ($headings -gt 3) { break }
+        if (-not $b -or $b -match '^([-*+]\s|\d+[.)]\s|\||---|===|___|>\s*\[!)' -or $b -match '\n(===|---)') { continue }
+        $b = [regex]::Replace($b, '!\[[^\]]*\]\([^)]*\)', '')
+        $b = [regex]::Replace($b, '<[^>]+>', '')
+        $noLinks = [regex]::Replace($b, '\[+[^\]]*\]+\([^)]*\)', '')
+        $b = [regex]::Replace($b, '\[([^\]]*)\]\([^)]*\)', '$1') -replace '[*`>]', '' -replace '\s+', ' '
+        $b = $b.Trim()
+        if ($b.Length -lt 25 -or ($noLinks -replace '\W', '').Length -lt 20) { continue }
+        if ($b -match '^(current\s+|latest\s+)?(v|version|release|status)?[:\s]*v?\d+\.\d+' -or $b -match '^(download|extract|install|unzip|requires|required|built (for|against)|tested|language|by |author)' -or $b -match '-plugins:|not part of the game|own risk|only run it if') { continue }
+        return (Limit-Text $b) -replace ':$', '.'
+    }
+    return ''
+}
+function Limit-Text($s) {
+    if ($s.Length -le 300) { return $s }
+    $s = $s.Substring(0, 297)
+    $end = [Math]::Max($s.LastIndexOf('. '), [Math]::Max($s.LastIndexOf('! '), $s.LastIndexOf('? ')))
+    if ($end -gt 80) { return $s.Substring(0, $end + 1) }
+    return $s.Substring(0, $s.LastIndexOf(' ')) + '...'
+}
+
+# The versions that have a download, newest first.
+function Get-Versions($repo) {
+    $list = foreach ($x in (Invoke-GitHub "repos/$repo/releases?per_page=100")) {
+        if (-not $x -or $x.draft) { continue }
+        $files = @($x.assets | Where-Object { $_.name -match '\.(zip|dll|7z|rar)$' } | ForEach-Object { [pscustomobject]@{ name = $_.name; url = $_.browser_download_url; size = $_.size } })
+        if ($files.Count) { [pscustomobject]@{ version = $x.tag_name; date = ([datetime]$x.published_at).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); url = $x.html_url; files = $files } }
+    }
+    return @($list | Sort-Object date -Descending)
+}
+
+$skip = @($settings.skip.PSObject.Properties.Name)
+$same = @{}; foreach ($p in $settings.samePlugin.PSObject.Properties) { $same[$p.Name] = $p.Value }
+$dead = '\bdeprecated\b|\bdiscontinued\b|\bunmaintained\b|no longer (being )?(developed|maintained|supported|updated)' # the author's own description says so
+$list = @(); $noDownload = 0; $notPlugin = 0; $failed = 0; $isDead = 0
+foreach ($repo in ($found.Keys | Sort-Object)) {
+    if ($skip -contains $repo -or $same.ContainsKey($repo)) { continue }
+    if ($found[$repo].description -match $dead) { $isDead++; continue }
+    try {
+        $versions = @(Get-Versions $repo)
+        foreach ($s in $same.Keys) { if ($same[$s] -eq $repo) { $versions = @(@($versions) + @(Get-Versions $s) | Sort-Object date -Descending) } }
+        if (-not $versions.Count) { $noDownload++; continue }
+        if (-not (Test-PluginCode $repo)) { $notPlugin++; continue }
+        $i = $found[$repo]
+        $text = Get-ReadmeText $repo; $from = 'readme'
+        if (-not $text) { $from = 'description'; $text = ''; if ($i.description) { $text = Limit-Text ($i.description -replace '\s+', ' ').Trim() } }
+        $list += [pscustomobject]@{ name = $i.name; author = $i.owner.login; project = $repo; page = $i.html_url; tags = @($i.topics); text = $text; textFrom = $from; versions = $versions }
+    } catch {
+        $failed++; Write-Output "could not check $repo : $($_.Exception.Message)"
+        if ($old.ContainsKey($repo)) {
+            foreach ($v in $old[$repo].versions) { if ($v.date -is [datetime]) { $v.date = $v.date.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ') } }
+            $list += $old[$repo]
+        }
+    }
+}
+Write-Output "projects $($found.Count), called dead by the author $isDead, no download $noDownload, download but no plugin marker $notPlugin, could not check $failed, on the list $($list.Count)"
+if ($old.Count -and $list.Count -lt $old.Count / 2) { Write-Output 'Less than half of the last list, something is wrong. Old list kept.'; exit 1 }
+$list = @($list | Sort-Object name, author)
+
+# 4. Write the list.
+$note = 'Found automatically. Not checked, not tested, not endorsed. Plugins run with full access to your PC: use at your own risk.'
+$day = [datetime]::UtcNow.ToString('yyyy-MM-dd')
+[IO.File]::WriteAllText($json, (ConvertTo-Json ([pscustomobject]@{ updated = $day; note = $note; plugins = $list }) -Depth 8), $utf8)
+
+function ConvertTo-Cell($s) { ($s -replace '\\', '\\' -replace '\|', '\|' -replace '<', '&lt;' -replace '\[', '\[' -replace '\]', '\]') }
+$md = @('# Space Engineers 2 plugin list', '', "$($list.Count) plugins, updated $day. $note", '', '| Plugin | Author | Tags | Version | Date | About |', '|---|---|---|---|---|---|')
+$html = @()
+foreach ($p in $list) {
+    $v = @($p.versions); $date = $v[0].date.Substring(0, 10)
+    $tags = ($p.tags | ForEach-Object { "\[$_\]" }) -join ''
+    $older = ''; if ($v.Count -gt 1) { $older = "<br>[$($v.Count - 1) older]($($p.page)/releases)" }
+    $md += "| [$($p.name)]($($p.page)) | $($p.author) | $tags | [$(ConvertTo-Cell $v[0].version)]($($v[0].url))$older | $date | $(ConvertTo-Cell $p.text) |"
+    $e = { param($x) [Net.WebUtility]::HtmlEncode($x) }
+    $ht = ($p.tags | ForEach-Object { "<span>[$(& $e $_)]</span>" }) -join '<wbr>'
+    $ho = ''; if ($v.Count -gt 1) { $ho = "<details><summary>$($v.Count - 1) older</summary>" + (($v[1..($v.Count - 1)] | ForEach-Object { "<div><a href=""$(& $e $_.url)"" target=""_blank"">$(& $e $_.version)</a> $($_.date.Substring(0, 10))</div>" }) -join '') + '</details>' }
+    $html += "<tr><td><a href=""$(& $e $p.page)"" target=""_blank"">$(& $e $p.name)</a><td>$(& $e $p.author)<td>$ht<td><a href=""$(& $e $v[0].url)"" target=""_blank"">$(& $e $v[0].version)</a>$ho<td class=d>$date<td>$(& $e $p.text)</tr>"
+}
+[IO.File]::WriteAllText((Join-Path $here 'README.md'), (($md -join "`n") + "`n"), $utf8)
+$style = 'body{font:15px/1.4 Segoe UI,sans-serif;margin:24px;background:#16191d;color:#e4e7ea}a{color:#7db8f0}table{border-collapse:collapse;width:100%;min-width:1000px}th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid #333a42;overflow-wrap:anywhere}th{position:sticky;top:0;background:#222830}td:nth-child(1){width:18%}td:nth-child(2){width:11%}td:nth-child(3){width:190px;font-size:12px;line-height:1.35;color:#aab4be}td:nth-child(3) span{white-space:nowrap}td:nth-child(4){width:12%}details{font-size:13px}summary{cursor:pointer;color:#aab4be}details div,.d{white-space:nowrap}'
+[IO.File]::WriteAllText((Join-Path $here 'list.html'), "<!DOCTYPE html><html lang=en><meta charset=utf-8><title>SE2 plugin list</title><style>$style</style><h1>Space Engineers 2 plugin list</h1><p>$($list.Count) plugins, updated $day. $note</p><table><thead><tr><th>Plugin<th>Author<th>Tags<th>Version<th>Date<th>About</thead><tbody>`n$($html -join "`n")`n</tbody></table></html>", $utf8)
+Write-Output 'List written.'

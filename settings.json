@@ -1,0 +1,14 @@
+{
+  "skip": {
+    "SpaceGT/Pulsar": "a loader, not a plugin",
+    "Teirdalin/SE2PL": "a loader, not a plugin",
+    "syntrix-se/SyntrixLoader": "a loader, not a plugin",
+    "WesternSpace/SE2SimplePluginLoader": "a loader, not a plugin",
+    "KeenSoftwareHouse/Se2PrototypeHubandSkill": "a Windows program",
+    "komandio-labs/kontrol-adapters": "a Windows program",
+    "KrazyIvan007/KrazyIvan-SE2-Operator-Control-Station": "a Windows program"
+  },
+  "samePlugin": {
+    "udedagame/SpaceEngineers2-AutoSorter": "udedagame/SE2-AutoSorter"
+  }
+}
