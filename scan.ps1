@@ -1,6 +1,7 @@
 # Finds Space Engineers 2 plugins on GitHub and writes the list (plugins.json, README.md, list.html).
 # Reads public pages only. It never downloads or runs a plugin. Needs a GitHub sign-in in GITHUB_TOKEN.
 # On the list = the game's plugin marker is in the code AND there is a download on the releases page.
+# settings.json names the few plugins whose code is not on their page (codeNotOnPage), and catalogs: one project with many plugins.
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $here = $PSScriptRoot
@@ -24,9 +25,12 @@ function Invoke-GitHub($path, $body) {
     }
 }
 
-$old = @{}
+$old = @{}; $oldCatalog = @{}
+$catalogs = @($settings.catalogs.PSObject.Properties.Name)
 $json = Join-Path $here 'plugins.json'
-if (Test-Path $json) { foreach ($p in ([IO.File]::ReadAllText($json) | ConvertFrom-Json).plugins) { $old[$p.project] = $p } }
+if (Test-Path $json) { foreach ($p in ([IO.File]::ReadAllText($json) | ConvertFrom-Json).plugins) {
+    if ($catalogs -contains $p.project) { $oldCatalog[$p.project] = @($oldCatalog[$p.project] | Where-Object { $_ }) + $p } else { $old[$p.project] = $p }
+} }
 
 # 1. Search wide.
 $queries = @(
@@ -60,7 +64,8 @@ foreach ($q in $queries) {
 if ($found.Count -lt 50) { Write-Output "Only $($found.Count) projects found, something is wrong. Old list kept."; exit 1 }
 
 # Projects on the last list are always checked again, also when the search misses them today.
-foreach ($repo in @($old.Keys)) {
+$noCode = @{}; foreach ($p in $settings.codeNotOnPage.PSObject.Properties) { $noCode[$p.Name] = $p.Value }
+foreach ($repo in (@($old.Keys) + @($noCode.Keys) + $catalogs | Sort-Object -Unique)) {
     if ($found.ContainsKey($repo)) { continue }
     $i = Invoke-GitHub "repos/$repo"
     if ($i -and -not $i.private -and -not $i.archived) { $found[$i.full_name] = $i }
@@ -126,10 +131,31 @@ function Limit-Text($s) {
 function Get-Versions($repo) {
     $list = foreach ($x in (Invoke-GitHub "repos/$repo/releases?per_page=100")) {
         if (-not $x -or $x.draft -or $x.body -match $optOutWord) { continue }
-        $files = @($x.assets | Where-Object { $_.name -match '\.(zip|dll|7z|rar)$' } | ForEach-Object { [pscustomobject]@{ name = $_.name; url = $_.browser_download_url; size = $_.size } })
+        $files = @($x.assets | Where-Object { $_.name -match '\.(zip|dll|7z|rar)$' -and (-not $noCode[$repo] -or $_.name -match $noCode[$repo]) } | ForEach-Object { [pscustomobject]@{ name = $_.name; url = $_.browser_download_url; size = $_.size } })
         if ($files.Count) { [pscustomobject]@{ version = $x.tag_name; date = ([datetime]$x.published_at).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); url = $x.html_url; files = $files } }
     }
     return @($list | Sort-Object date -Descending)
+}
+
+# A catalog: one release with many plugins and a catalog.json that names them. One entry per plugin that has its file there.
+function Get-CatalogPlugins($i) {
+    foreach ($x in (Invoke-GitHub "repos/$($i.full_name)/releases?per_page=100")) {
+        if (-not $x -or $x.draft -or $x.body -match $optOutWord) { continue }
+        $index = $x.assets | Where-Object { $_.name -eq 'catalog.json' } | Select-Object -First 1
+        if (-not $index) { continue }
+        for ($try = 1; ; $try++) {
+            try { $raw = (Invoke-WebRequest $index.browser_download_url -UserAgent 'se2-plugin-list' -UseBasicParsing).Content; break } catch { if ($try -ge 4) { throw }; Start-Sleep -Seconds (3 * $try) }
+        }
+        if ($raw -is [byte[]]) { $raw = [Text.Encoding]::UTF8.GetString($raw) }
+        foreach ($c in ($raw.TrimStart([char]0xFEFF) | ConvertFrom-Json).plugins) {
+            $m = $c.manifest
+            $file = $x.assets | Where-Object { $_.name -eq $c.package.asset } | Select-Object -First 1
+            if (-not $file -or -not $m.name -or -not $c.scan.entryType -or $m.description -match $dead) { continue }
+            $files = @([pscustomobject]@{ name = $file.name; url = $file.browser_download_url; size = $file.size })
+            $version = [pscustomobject]@{ version = $m.version; date = ([datetime]$c.updated).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); url = $x.html_url; files = $files }
+            [pscustomobject]@{ name = $m.name; author = $m.author; project = $i.full_name; page = $i.html_url; tags = @($m.tags | ForEach-Object { $_.ToLowerInvariant() }); text = Limit-Text ($m.description -replace '\s+', ' ').Trim(); textFrom = 'catalog'; versions = @($version) }
+        }
+    }
 }
 
 # An author takes a plugin off with this topic, or one version with this word in the release's notes (authors.md).
@@ -146,20 +172,24 @@ foreach ($repo in ($found.Keys | Sort-Object)) {
     if (@($found[$repo].topics) -contains $optOut) { $removed++; continue }
     if ($found[$repo].description -match $dead) { $isDead++; continue }
     try {
+        if ($catalogs -contains $repo) {
+            $many = @(Get-CatalogPlugins $found[$repo]); Write-Output "catalog $repo : $($many.Count) plugins"
+            $list += $many; continue
+        }
         $versions = @(Get-Versions $repo)
         foreach ($s in $same.Keys) { if ($same[$s] -eq $repo -and @($found[$s].topics) -notcontains $optOut) { $versions = @(@($versions) + @(Get-Versions $s) | Sort-Object date -Descending) } }
         if (@($found[$repo].topics) -contains $newestOnly) { $versions = @($versions | Select-Object -First 1) }
         if (-not $versions.Count) { $noDownload++; continue }
-        if (-not (Test-PluginCode $repo)) { $notPlugin++; continue }
+        if (-not $noCode[$repo] -and -not (Test-PluginCode $repo)) { $notPlugin++; continue }
         $i = $found[$repo]
         $text = Get-ReadmeText $repo; $from = 'readme'
         if (-not $text) { $from = 'description'; $text = ''; if ($i.description) { $text = Limit-Text ($i.description -replace '\s+', ' ').Trim() } }
         $list += [pscustomobject]@{ name = $i.name; author = $i.owner.login; project = $repo; page = $i.html_url; tags = @($i.topics); text = $text; textFrom = $from; versions = $versions }
     } catch {
         $failed++; Write-Output "could not check $repo : $($_.Exception.Message)"
-        if ($old.ContainsKey($repo)) {
-            foreach ($v in $old[$repo].versions) { if ($v.date -is [datetime]) { $v.date = $v.date.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ') } }
-            $list += $old[$repo]
+        foreach ($p in (@($old[$repo]) + @($oldCatalog[$repo]) | Where-Object { $_ })) {
+            foreach ($v in $p.versions) { if ($v.date -is [datetime]) { $v.date = $v.date.ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ') } }
+            $list += $p
         }
     }
 }

@@ -10,5 +10,13 @@
   },
   "samePlugin": {
     "udedagame/SpaceEngineers2-AutoSorter": "udedagame/SE2-AutoSorter"
+  },
+  "codeNotOnPage": {
+    "jimos87/tarian-ai": "PluginLoader\\.zip$",
+    "udedagame/SpaceEngineers2-BuildPlanner": "(?<!source)\\.zip$",
+    "RenegadeActual/SE2ServiceRecord": "plugins\\.zip$"
+  },
+  "catalogs": {
+    "KeenSoftwareHouse/PrototypeHubCatalogPublic": "Keen's own prototypes, named in catalog.json"
   }
 }
