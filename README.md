@@ -4,6 +4,8 @@ This list is generated from a GitHub repository scan. It is not a curated list a
 
 This is not made or supported by Keen Software House. You use everything here at your own risk.
 
+Plugin author? See [For plugin authors](#for-plugin-authors): how to remove or improve your listing.
+
 55 plugins, updated 2026-12-25.
 
 | Plugin | Author | Tags | Version | Date | About |
@@ -63,5 +65,21 @@ This is not made or supported by Keen Software House. You use everything here at
 | [StayCrouched](https://github.com/GreenDAS/StayCrouched) | GreenDAS | \[harmony\]\[se2-plugin\]\[space-engineers-2\] | [v0.2.0](https://github.com/GreenDAS/StayCrouched/releases/tag/v0.2.0)<br>[2 older](https://github.com/GreenDAS/StayCrouched/releases) | 2026-12-17 | Space Engineers 2 prototype plugin. If you're crouched when you walk off a ledge, you land crouched instead of standing up. |
 | [ThrustProfiler](https://github.com/GreenDAS/ThrustProfiler) | GreenDAS | \[harmony\]\[se2-plugin\]\[space-engineers-2\] | [v0.2.0](https://github.com/GreenDAS/ThrustProfiler/releases/tag/v0.2.0)<br>[2 older](https://github.com/GreenDAS/ThrustProfiler/releases) | 2026-12-17 | Space Engineers 2 prototype plugin. Select a grid in the terminal Control Panel to see its max thrust in each of the six directions and its empty mass (shown under Mass / PCU / Owner on the right), and name thrusters by direction with one key. |
 | [WormholeDrive](https://github.com/skyehosting/WormholeDrive) | skyehosting | \[mod\]\[plugin\]\[se2online\]\[space-engineers\]\[space-engineers-2\]\[wormhole\] | [v0.8.32](https://github.com/skyehosting/WormholeDrive/releases/tag/v0.8.32)<br>[48 older](https://github.com/skyehosting/WormholeDrive/releases) | 2026-12-24 | Tear open a wormhole, fly your ship through a living tunnel, and come out thousands of kilometres away. |
+
+## For plugin authors
+
+This list is made from your GitHub page once a day. Change your page, and the list follows at the next scan.
+
+**Remove your plugin:** add the topic `no-se2-plugin-list` to your project (the gear next to "About" on your project's page).
+
+**Remove one version:** write `no-se2-plugin-list` anywhere in that release's notes.
+
+**Come back:** delete the topic or the word again.
+
+**Better description:** the list shows the first real paragraph of your readme, up to 300 characters. Start your readme with one or two sentences that say what your plugin does.
+
+**Better tags:** the tags are your project's topics (the same gear next to "About").
+
+**Versions:** every release with a .zip, .dll, .7z or .rar file attached is listed. The release's tag is shown as the version.
 
 [MIT](LICENSE) covers the scan. Plugin names and descriptions belong to their authors.

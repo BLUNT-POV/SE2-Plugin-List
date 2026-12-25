@@ -125,23 +125,27 @@ function Limit-Text($s) {
 # The versions that have a download, newest first.
 function Get-Versions($repo) {
     $list = foreach ($x in (Invoke-GitHub "repos/$repo/releases?per_page=100")) {
-        if (-not $x -or $x.draft) { continue }
+        if (-not $x -or $x.draft -or $x.body -match $optOutWord) { continue }
         $files = @($x.assets | Where-Object { $_.name -match '\.(zip|dll|7z|rar)$' } | ForEach-Object { [pscustomobject]@{ name = $_.name; url = $_.browser_download_url; size = $_.size } })
         if ($files.Count) { [pscustomobject]@{ version = $x.tag_name; date = ([datetime]$x.published_at).ToUniversalTime().ToString('yyyy-MM-ddTHH:mm:ssZ'); url = $x.html_url; files = $files } }
     }
     return @($list | Sort-Object date -Descending)
 }
 
+# An author takes a plugin off with this topic, or one version with this word in the release's notes (authors.md).
+$optOut = 'no-se2-plugin-list'
+$optOutWord = "(?<![\w-])$optOut(?![\w-])"
 $skip = @($settings.skip.PSObject.Properties.Name)
 $same = @{}; foreach ($p in $settings.samePlugin.PSObject.Properties) { $same[$p.Name] = $p.Value }
 $dead = '\bdeprecated\b|\bdiscontinued\b|\bunmaintained\b|no longer (being )?(developed|maintained|supported|updated)' # the author's own description says so
-$list = @(); $noDownload = 0; $notPlugin = 0; $failed = 0; $isDead = 0
+$list = @(); $noDownload = 0; $notPlugin = 0; $failed = 0; $isDead = 0; $removed = 0
 foreach ($repo in ($found.Keys | Sort-Object)) {
     if ($skip -contains $repo -or $same.ContainsKey($repo)) { continue }
+    if (@($found[$repo].topics) -contains $optOut) { $removed++; continue }
     if ($found[$repo].description -match $dead) { $isDead++; continue }
     try {
         $versions = @(Get-Versions $repo)
-        foreach ($s in $same.Keys) { if ($same[$s] -eq $repo) { $versions = @(@($versions) + @(Get-Versions $s) | Sort-Object date -Descending) } }
+        foreach ($s in $same.Keys) { if ($same[$s] -eq $repo -and @($found[$s].topics) -notcontains $optOut) { $versions = @(@($versions) + @(Get-Versions $s) | Sort-Object date -Descending) } }
         if (-not $versions.Count) { $noDownload++; continue }
         if (-not (Test-PluginCode $repo)) { $notPlugin++; continue }
         $i = $found[$repo]
@@ -156,7 +160,7 @@ foreach ($repo in ($found.Keys | Sort-Object)) {
         }
     }
 }
-Write-Output "projects $($found.Count), called dead by the author $isDead, no download $noDownload, download but no plugin marker $notPlugin, could not check $failed, on the list $($list.Count)"
+Write-Output "projects $($found.Count), called dead by the author $isDead, taken off by the author $removed, no download $noDownload, download but no plugin marker $notPlugin, could not check $failed, on the list $($list.Count)"
 if ($old.Count -and $list.Count -lt $old.Count / 2) { Write-Output 'Less than half of the last list, something is wrong. Old list kept.'; exit 1 }
 $list = @($list | Sort-Object name, author)
 
@@ -166,7 +170,7 @@ $day = [datetime]::UtcNow.ToString('yyyy-MM-dd')
 [IO.File]::WriteAllText($json, (ConvertTo-Json ([pscustomobject]@{ updated = $day; note = $note; plugins = $list }) -Depth 8), $utf8)
 
 function ConvertTo-Cell($s) { ($s -replace '\\', '\\' -replace '\|', '\|' -replace '<', '&lt;' -replace '\[', '\[' -replace '\]', '\]') }
-$md = @('# Space Engineers 2 plugin list', '', [IO.File]::ReadAllText((Join-Path $here 'disclaimer.md')).Trim(), '', "$($list.Count) plugins, updated $day.", '', '| Plugin | Author | Tags | Version | Date | About |', '|---|---|---|---|---|---|')
+$md = @('# Space Engineers 2 plugin list', '', [IO.File]::ReadAllText((Join-Path $here 'disclaimer.md')).Trim(), '', 'Plugin author? See [For plugin authors](#for-plugin-authors): how to remove or improve your listing.', '', "$($list.Count) plugins, updated $day.", '', '| Plugin | Author | Tags | Version | Date | About |', '|---|---|---|---|---|---|')
 $html = @()
 foreach ($p in $list) {
     $v = @($p.versions); $date = $v[0].date.Substring(0, 10)
@@ -178,7 +182,7 @@ foreach ($p in $list) {
     $ho = ''; if ($v.Count -gt 1) { $ho = "<details><summary>$($v.Count - 1) older</summary>" + (($v[1..($v.Count - 1)] | ForEach-Object { "<div><a href=""$(& $e $_.url)"" target=""_blank"">$(& $e $_.version)</a> $($_.date.Substring(0, 10))</div>" }) -join '') + '</details>' }
     $html += "<tr><td><a href=""$(& $e $p.page)"" target=""_blank"">$(& $e $p.name)</a><td>$(& $e $p.author)<td>$ht<td><a href=""$(& $e $v[0].url)"" target=""_blank"">$(& $e $v[0].version)</a>$ho<td class=d>$date<td>$(& $e $p.text)</tr>"
 }
-$md += "", '[MIT](LICENSE) covers the scan. Plugin names and descriptions belong to their authors.'
+$md += '', [IO.File]::ReadAllText((Join-Path $here 'authors.md')).Trim(), '', '[MIT](LICENSE) covers the scan. Plugin names and descriptions belong to their authors.'
 [IO.File]::WriteAllText((Join-Path $here 'README.md'), (($md -join "`n") + "`n"), $utf8)
 $style = 'body{font:15px/1.4 Segoe UI,sans-serif;margin:24px;background:#16191d;color:#e4e7ea}a{color:#7db8f0}table{border-collapse:collapse;width:100%;min-width:1000px}th,td{text-align:left;vertical-align:top;padding:7px 10px;border-bottom:1px solid #333a42;overflow-wrap:anywhere}th{position:sticky;top:0;background:#222830}td:nth-child(1){width:18%}td:nth-child(2){width:11%}td:nth-child(3){width:190px;font-size:12px;line-height:1.35;color:#aab4be}td:nth-child(3) span{white-space:nowrap}td:nth-child(4){width:12%}details{font-size:13px}summary{cursor:pointer;color:#aab4be}details div,.d{white-space:nowrap}'
 [IO.File]::WriteAllText((Join-Path $here 'list.html'), "<!DOCTYPE html><html lang=en><meta charset=utf-8><title>SE2 plugin list</title><style>$style</style><h1>Space Engineers 2 plugin list</h1><p>$($list.Count) plugins, updated $day. $note</p><table><thead><tr><th>Plugin<th>Author<th>Tags<th>Version<th>Date<th>About</thead><tbody>`n$($html -join "`n")`n</tbody></table></html>", $utf8)
