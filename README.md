@@ -86,4 +86,6 @@ As a courtesy:
 
 **Versions:** every release with a .zip, .dll, .7z or .rar file attached is listed. The release's tag is shown as the version.
 
+**Anything else?** [Open an issue](https://github.com/BLUNT-POV/SE2-Plugin-List/issues) and ask me.
+
 [MIT](LICENSE) covers the scan. Plugin names and descriptions belong to their authors.

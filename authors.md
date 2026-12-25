@@ -17,3 +17,5 @@ As a courtesy:
 **Better tags:** the tags are your project's topics (the same gear next to "About").
 
 **Versions:** every release with a .zip, .dll, .7z or .rar file attached is listed. The release's tag is shown as the version.
+
+**Anything else?** [Open an issue](https://github.com/BLUNT-POV/SE2-Plugin-List/issues) and ask me.
