@@ -6,7 +6,7 @@ This is not made or supported by Keen Software House. You use everything here at
 
 Plugin author? See [For plugin authors](#for-plugin-authors): how to remove or improve your listing.
 
-70 plugins, updated 2026-12-25.
+69 plugins, updated 2026-12-25.
 
 🟡 = older file, may not work with the current game version.
 
@@ -52,7 +52,6 @@ Plugin author? See [For plugin authors](#for-plugin-authors): how to remove or i
 | [SE2-Orbita](https://github.com/LordXaosa/SE2-Orbita) | LordXaosa |  | [v1.23.3](https://github.com/LordXaosa/SE2-Orbita/releases/tag/v1.23.3)<br>[2 older](https://github.com/LordXaosa/SE2-Orbita/releases) | 2026-12-25 | A local, interactive map for single-player Space Engineers 2 on Windows. View the world in 3D or along three planes, track contacts from your antennas, survey ore deposits and plan routes. Inspect your fleet, monitor supplies and set notification rules. |
 | [SE2-Paint-Wheel](https://github.com/Shad0hawK/SE2-Paint-Wheel) | Shad0hawK |  | [in project files](https://github.com/Shad0hawK/SE2-Paint-Wheel) | 2026-12-02 | Custom radial paint wheel prototype for Space Engineers 2 |
 | [SE2RotorBalance](https://github.com/StankevichD/SE2RotorBalance) | StankevichD |  | [v0.1.0](https://github.com/StankevichD/SE2RotorBalance/releases/tag/v0.1.0) | 2026-12-22 | Does your miner hover with drills bolted directly to the hull, then pitch nose-down when you mount them on a rotor? Rotor Balance is an unofficial, experimental single-player plugin for that specific case. See Keen report #51013. |
-| [SE2ServiceRecord](https://github.com/RenegadeActual/SE2ServiceRecord) | RenegadeActual |  | [v0.21.1](https://github.com/RenegadeActual/SE2ServiceRecord/releases/tag/v0.21.1)<br>[22 older](https://github.com/RenegadeActual/SE2ServiceRecord/releases) | 2026-12-24 | Ranks, awards and a logbook for our fleet, kept online so your record is the same in every world, in single player and in the multiplayer playtest. |
 | [SE2-Sherpa-Pathfinder-System](https://github.com/BLUNT-POV/SE2-Sherpa-Pathfinder-System) | BLUNT-POV | \[navigation\]\[plugin\]\[se2\]\[space-engineers-2\]\[wheeled-vehicle\] | [v1.0](https://github.com/BLUNT-POV/SE2-Sherpa-Pathfinder-System/releases/tag/v1.0) | 2026-12-24 | Sherpa/Pathfinder System \[SPS\] is a Space Engineers 2 plugin for wheeled vehicles. |
 | [SE2ShipExport](https://github.com/srsalisbury/SE2ShipExport) | srsalisbury |  | [v1.0.0](https://github.com/srsalisbury/SE2ShipExport/releases/tag/v1.0.0) | 2026-12-12 | Turn a ship from Space Engineers 2 into a 3D model, with one key. It is a plugin for the Steam version of the game. |
 | [SE2SorterPanel](https://github.com/TheD22/SE2SorterPanel) | TheD22 |  | [v0.2.0](https://github.com/TheD22/SE2SorterPanel/releases/tag/v0.2.0) | 2026-12-08 | A Space Engineers 2 plugin that gives Conveyor Sorter blocks real routing: pick a source and a destination inventory, filter by item family or exact item, meter the amount with a kg limit and refill threshold, and run several independent routes from one sorter. |
