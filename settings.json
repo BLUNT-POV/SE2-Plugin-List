@@ -1,5 +1,6 @@
 {
   "skip": {
+    "JonathanGriswold/space-engineers-2": "its only ready file is named after Keen's Shipyard",
     "SpaceGT/Pulsar": "a loader, not a plugin",
     "Teirdalin/SE2PL": "a loader, not a plugin",
     "syntrix-se/SyntrixLoader": "a loader, not a plugin",
@@ -14,7 +15,9 @@
   "codeNotOnPage": {
     "jimos87/tarian-ai": "PluginLoader\\.zip$",
     "udedagame/SpaceEngineers2-BuildPlanner": "(?<!source)\\.zip$",
-    "RenegadeActual/SE2ServiceRecord": "plugins\\.zip$"
+    "RenegadeActual/SE2ServiceRecord": "plugins\\.zip$",
+    "v0rtensis/SE2-HostileScavengers-Prototype": "\\.dll$",
+    "CCBBirdman19/SE2InventoryManager-v0.1.0": "\\.zip$"
   },
   "catalogs": {
     "KeenSoftwareHouse/PrototypeHubCatalogPublic": "Keen's own prototypes, named in catalog.json"
