@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "Found automatically. Not checked, not tested, not endorsed. Plugins run with full access to your PC: use at your own risk.",
   "plugins": [
     {
@@ -497,6 +497,29 @@
       ]
     },
     {
+      "name": "SE2_Paint_Gradient_Blender",
+      "author": "razvedkoff",
+      "project": "razvedkoff/SE2_Paint_Gradient_Blender",
+      "page": "https://github.com/razvedkoff/SE2_Paint_Gradient_Blender",
+      "tags": [],
+      "text": "",
+      "textFrom": "description",
+      "versions": [
+        {
+          "version": "in project files",
+          "date": "2026-12-26T16:27:45Z",
+          "url": "https://github.com/razvedkoff/SE2_Paint_Gradient_Blender/tree/main/SE2PaintGradient/dist",
+          "files": [
+            {
+              "name": "SE2PaintGradient_v1.0.0.zip",
+              "url": "https://github.com/razvedkoff/SE2_Paint_Gradient_Blender/raw/main/SE2PaintGradient/dist/SE2PaintGradient_v1.0.0.zip",
+              "size": 765744
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "SE2-AutoSorter",
       "author": "udedagame",
       "project": "udedagame/SE2-AutoSorter",
@@ -559,47 +582,6 @@
               "size": 807938
             }
           ]
-        },
-        {
-          "version": "v0.2.3",
-          "date": "2026-11-04T18:19:48Z",
-          "url": "https://github.com/udedagame/SpaceEngineers2-AutoSorter/releases/tag/v0.2.3",
-          "files": [
-            {
-              "name": "AutoSorter-0.2.3-source.zip",
-              "url": "https://github.com/udedagame/SpaceEngineers2-AutoSorter/releases/download/v0.2.3/AutoSorter-0.2.3-source.zip",
-              "size": 32382
-            },
-            {
-              "name": "AutoSorter-0.2.3.zip",
-              "url": "https://github.com/udedagame/SpaceEngineers2-AutoSorter/releases/download/v0.2.3/AutoSorter-0.2.3.zip",
-              "size": 814605
-            }
-          ]
-        },
-        {
-          "version": "v0.2.1",
-          "date": "2026-11-03T17:22:18Z",
-          "url": "https://github.com/udedagame/SpaceEngineers2-AutoSorter/releases/tag/v0.2.1",
-          "files": [
-            {
-              "name": "AutoSorter-0.2.1.zip",
-              "url": "https://github.com/udedagame/SpaceEngineers2-AutoSorter/releases/download/v0.2.1/AutoSorter-0.2.1.zip",
-              "size": 814968
-            }
-          ]
-        },
-        {
-          "version": "v0.2.0",
-          "date": "2026-11-02T22:14:11Z",
-          "url": "https://github.com/udedagame/SpaceEngineers2-AutoSorter/releases/tag/v0.2.0",
-          "files": [
-            {
-              "name": "AutoSorter-0.2.0.zip",
-              "url": "https://github.com/udedagame/SpaceEngineers2-AutoSorter/releases/download/v0.2.0/AutoSorter-0.2.0.zip",
-              "size": 810894
-            }
-          ]
         }
       ]
     },
@@ -633,6 +615,29 @@
               "name": "SE2-Combat-Director-v1.2.0-win-x64.zip",
               "url": "https://github.com/SuperDK7/SE2-Combat-Director/releases/download/v1.2.0/SE2-Combat-Director-v1.2.0-win-x64.zip",
               "size": 56713628
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "se2-connected-mass-fixes",
+      "author": "lanzz",
+      "project": "lanzz/se2-connected-mass-fixes",
+      "page": "https://github.com/lanzz/se2-connected-mass-fixes",
+      "tags": [],
+      "text": "Space Engineers 2 prototype plugin. Ships with pistons, rotors, hinges and other subgrids fly like one ship: they hover without sinking, and arms no longer stretch and spring back.",
+      "textFrom": "readme",
+      "versions": [
+        {
+          "version": "v0.1.0",
+          "date": "2026-12-26T17:28:45Z",
+          "url": "https://github.com/lanzz/se2-connected-mass-fixes/releases/tag/v0.1.0",
+          "files": [
+            {
+              "name": "SE2ConnectedMassFix_v0.1.0.zip",
+              "url": "https://github.com/lanzz/se2-connected-mass-fixes/releases/download/v0.1.0/SE2ConnectedMassFix_v0.1.0.zip",
+              "size": 771464
             }
           ]
         }
@@ -694,6 +699,30 @@
       "text": "Space Engineers 2 prototype plugin: create and manage your own groups of blocks, tools and consumables inside the Build Blocks view.",
       "textFrom": "readme",
       "versions": [
+        {
+          "version": "v0.2.1",
+          "date": "2026-12-27T00:28:46Z",
+          "url": "https://github.com/lanzz/se2-custom-groups/releases/tag/v0.2.1",
+          "files": [
+            {
+              "name": "SE2CustomGroups_v0.2.1.zip",
+              "url": "https://github.com/lanzz/se2-custom-groups/releases/download/v0.2.1/SE2CustomGroups_v0.2.1.zip",
+              "size": 798254
+            }
+          ]
+        },
+        {
+          "version": "v0.2.0",
+          "date": "2026-12-27T00:01:39Z",
+          "url": "https://github.com/lanzz/se2-custom-groups/releases/tag/v0.2.0",
+          "files": [
+            {
+              "name": "SE2CustomGroups_v0.2.0.zip",
+              "url": "https://github.com/lanzz/se2-custom-groups/releases/download/v0.2.0/SE2CustomGroups_v0.2.0.zip",
+              "size": 798459
+            }
+          ]
+        },
         {
           "version": "v0.1.1",
           "date": "2026-12-22T14:51:56Z",
@@ -1547,6 +1576,38 @@
               "name": "SE2Camera_v2.5.0.zip",
               "url": "https://github.com/srsalisbury/SE2Camera/releases/download/v2.5.0/SE2Camera_v2.5.0.zip",
               "size": 851055
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SE2DecalStudio",
+      "author": "ChytilTomas",
+      "project": "ChytilTomas/SE2DecalStudio",
+      "page": "https://github.com/ChytilTomas/SE2DecalStudio",
+      "tags": [
+        "customization",
+        "decals",
+        "game-modding",
+        "livery",
+        "plugin",
+        "se2",
+        "space-engineers",
+        "space-engineers-2"
+      ],
+      "text": "Promo artwork and teaser: the designs were added to a game recording.",
+      "textFrom": "readme",
+      "versions": [
+        {
+          "version": "v0.1.0",
+          "date": "2026-12-26T17:09:32Z",
+          "url": "https://github.com/ChytilTomas/SE2DecalStudio/releases/tag/v0.1.0",
+          "files": [
+            {
+              "name": "DecalStudio_v0.1.0.zip",
+              "url": "https://github.com/ChytilTomas/SE2DecalStudio/releases/download/v0.1.0/DecalStudio_v0.1.0.zip",
+              "size": 1955058
             }
           ]
         }
@@ -2740,29 +2801,6 @@
               "name": "SE2Together-0.1.0-alpha.10-stage.zip",
               "url": "https://github.com/HerrDrobot/Space-Engineers-2-Together/releases/download/v0.1.0-alpha.10/SE2Together-0.1.0-alpha.10-stage.zip",
               "size": 45088517
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "name": "SpaceEngineers2-BuildPlanner",
-      "author": "udedagame",
-      "project": "udedagame/SpaceEngineers2-BuildPlanner",
-      "page": "https://github.com/udedagame/SpaceEngineers2-BuildPlanner",
-      "tags": [],
-      "text": "Unofficial compatibility and localization update based on Vito Pistelli's BuildPlanner, MIT licensed. Original copyright and third-party notices are retained. This is not an upstream-author release.",
-      "textFrom": "readme",
-      "versions": [
-        {
-          "version": "v1.1.0-ru-en.3",
-          "date": "2026-11-04T01:25:20Z",
-          "url": "https://github.com/udedagame/SpaceEngineers2-BuildPlanner/releases/tag/v1.1.0-ru-en.3",
-          "files": [
-            {
-              "name": "BuildPlanner-1.1.0-ru-en.3.zip",
-              "url": "https://github.com/udedagame/SpaceEngineers2-BuildPlanner/releases/download/v1.1.0-ru-en.3/BuildPlanner-1.1.0-ru-en.3.zip",
-              "size": 838209
             }
           ]
         }
