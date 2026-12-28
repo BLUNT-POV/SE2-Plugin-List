@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "Found automatically. Not checked, not tested, not endorsed. Plugins run with full access to your PC: use at your own risk.",
   "plugins": [
     {
@@ -626,9 +626,33 @@
       "project": "lanzz/se2-connected-mass-fixes",
       "page": "https://github.com/lanzz/se2-connected-mass-fixes",
       "tags": [],
-      "text": "Space Engineers 2 prototype plugin. Ships with pistons, rotors, hinges and other subgrids fly like one ship: they hover without sinking, and arms no longer stretch and spring back.",
+      "text": "Space Engineers 2 prototype plugin. Ships with pistons, rotors, hinges and other subgrids fly like one ship: they hover without sinking, arms no longer stretch and spring back, and any seat flies the whole ship.",
       "textFrom": "readme",
       "versions": [
+        {
+          "version": "v0.2.1",
+          "date": "2026-12-27T19:19:56Z",
+          "url": "https://github.com/lanzz/se2-connected-mass-fixes/releases/tag/v0.2.1",
+          "files": [
+            {
+              "name": "SE2ConnectedMassFix_v0.2.1.zip",
+              "url": "https://github.com/lanzz/se2-connected-mass-fixes/releases/download/v0.2.1/SE2ConnectedMassFix_v0.2.1.zip",
+              "size": 796414
+            }
+          ]
+        },
+        {
+          "version": "v0.2.0",
+          "date": "2026-12-27T16:57:20Z",
+          "url": "https://github.com/lanzz/se2-connected-mass-fixes/releases/tag/v0.2.0",
+          "files": [
+            {
+              "name": "SE2ConnectedMassFix_v0.2.0.zip",
+              "url": "https://github.com/lanzz/se2-connected-mass-fixes/releases/download/v0.2.0/SE2ConnectedMassFix_v0.2.0.zip",
+              "size": 794984
+            }
+          ]
+        },
         {
           "version": "v0.1.0",
           "date": "2026-12-26T17:28:45Z",
@@ -1033,22 +1057,46 @@
       ]
     },
     {
-      "name": "SE2-Plugin-Loader",
+      "name": "SE2-POV-Plugin-Manager",
       "author": "BLUNT-POV",
-      "project": "BLUNT-POV/SE2-Plugin-Loader",
-      "page": "https://github.com/BLUNT-POV/SE2-Plugin-Loader",
+      "project": "BLUNT-POV/SE2-POV-Plugin-Manager",
+      "page": "https://github.com/BLUNT-POV/SE2-POV-Plugin-Manager",
       "tags": [],
-      "text": "Space Engineers 2 prototype plugin (SE2PluginLoader.dll) that turns your other plugins on and off from the main menu, without restarting the game.",
+      "text": "A plugin loader for Space Engineers 2: a prototype plugin (SE2POVPluginManager.dll) that turns your other plugins on and off from the main menu, without restarting the game.",
       "textFrom": "readme",
       "versions": [
         {
+          "version": "v1.0",
+          "date": "2026-12-28T02:20:11Z",
+          "url": "https://github.com/BLUNT-POV/SE2-POV-Plugin-Manager/releases/tag/v1.0",
+          "files": [
+            {
+              "name": "SE2-POV-Plugin-Manager_v1.0.zip",
+              "url": "https://github.com/BLUNT-POV/SE2-POV-Plugin-Manager/releases/download/v1.0/SE2-POV-Plugin-Manager_v1.0.zip",
+              "size": 2821961
+            }
+          ]
+        },
+        {
+          "version": "v1.0-test2",
+          "date": "2026-12-27T21:41:55Z",
+          "url": "https://github.com/BLUNT-POV/SE2-POV-Plugin-Manager/releases/tag/v1.0-test2",
+          "files": [
+            {
+              "name": "SE2-POV-Plugin-Manager_v1.0-test2.zip",
+              "url": "https://github.com/BLUNT-POV/SE2-POV-Plugin-Manager/releases/download/v1.0-test2/SE2-POV-Plugin-Manager_v1.0-test2.zip",
+              "size": 1723591
+            }
+          ]
+        },
+        {
           "version": "v1.0-test1",
           "date": "2026-12-26T03:33:01Z",
-          "url": "https://github.com/BLUNT-POV/SE2-Plugin-Loader/releases/tag/v1.0-test1",
+          "url": "https://github.com/BLUNT-POV/SE2-POV-Plugin-Manager/releases/tag/v1.0-test1",
           "files": [
             {
               "name": "SE2-Plugin-Loader_v1.0-test1.zip",
-              "url": "https://github.com/BLUNT-POV/SE2-Plugin-Loader/releases/download/v1.0-test1/SE2-Plugin-Loader_v1.0-test1.zip",
+              "url": "https://github.com/BLUNT-POV/SE2-POV-Plugin-Manager/releases/download/v1.0-test1/SE2-Plugin-Loader_v1.0-test1.zip",
               "size": 1824945
             }
           ]
@@ -1599,6 +1647,30 @@
       "text": "Promo artwork and teaser: the designs were added to a game recording.",
       "textFrom": "readme",
       "versions": [
+        {
+          "version": "v0.1.2",
+          "date": "2026-12-27T22:11:07Z",
+          "url": "https://github.com/ChytilTomas/SE2DecalStudio/releases/tag/v0.1.2",
+          "files": [
+            {
+              "name": "DecalStudio_v0.1.2.zip",
+              "url": "https://github.com/ChytilTomas/SE2DecalStudio/releases/download/v0.1.2/DecalStudio_v0.1.2.zip",
+              "size": 1969091
+            }
+          ]
+        },
+        {
+          "version": "v0.1.1",
+          "date": "2026-12-27T19:21:28Z",
+          "url": "https://github.com/ChytilTomas/SE2DecalStudio/releases/tag/v0.1.1",
+          "files": [
+            {
+              "name": "DecalStudio_v0.1.1.zip",
+              "url": "https://github.com/ChytilTomas/SE2DecalStudio/releases/download/v0.1.1/DecalStudio_v0.1.1.zip",
+              "size": 1962842
+            }
+          ]
+        },
         {
           "version": "v0.1.0",
           "date": "2026-12-26T17:09:32Z",
