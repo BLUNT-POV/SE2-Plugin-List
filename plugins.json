@@ -1853,6 +1853,18 @@
       "textFrom": "readme",
       "versions": [
         {
+          "version": "v0.1.1",
+          "date": "2026-12-28T03:10:15Z",
+          "url": "https://github.com/ChytilTomas/SE2GridLink/releases/tag/v0.1.1",
+          "files": [
+            {
+              "name": "SE2GridLink_v0.1.1.zip",
+              "url": "https://github.com/ChytilTomas/SE2GridLink/releases/download/v0.1.1/SE2GridLink_v0.1.1.zip",
+              "size": 2673451
+            }
+          ]
+        },
+        {
           "version": "v0.1.0",
           "date": "2026-12-25T22:30:48Z",
           "url": "https://github.com/ChytilTomas/SE2GridLink/releases/tag/v0.1.0",
