@@ -3274,6 +3274,30 @@
       "textFrom": "readme",
       "versions": [
         {
+          "version": "v0.14.0",
+          "date": "2026-12-29T22:13:45Z",
+          "url": "https://github.com/skyehosting/WormholeDrive/releases/tag/v0.14.0",
+          "files": [
+            {
+              "name": "WormholeDrive-0.14.0.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive/releases/download/v0.14.0/WormholeDrive-0.14.0.zip",
+              "size": 103771301
+            }
+          ]
+        },
+        {
+          "version": "v0.13.13",
+          "date": "2026-12-29T17:30:04Z",
+          "url": "https://github.com/skyehosting/WormholeDrive/releases/tag/v0.13.13",
+          "files": [
+            {
+              "name": "WormholeDrive-0.13.13.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive/releases/download/v0.13.13/WormholeDrive-0.13.13.zip",
+              "size": 103751037
+            }
+          ]
+        },
+        {
           "version": "v0.8.32",
           "date": "2026-12-24T15:34:06Z",
           "url": "https://github.com/skyehosting/WormholeDrive/releases/tag/v0.8.32",
@@ -3872,6 +3896,18 @@
       "text": "Tear open a wormhole, fly your ship through a living tunnel, and come out thousands of kilometres away.",
       "textFrom": "readme",
       "versions": [
+        {
+          "version": "v0.14.0",
+          "date": "2026-12-29T22:09:47Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.14.0",
+          "files": [
+            {
+              "name": "WormholeDrive-0.14.0.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.14.0/WormholeDrive-0.14.0.zip",
+              "size": 103771301
+            }
+          ]
+        },
         {
           "version": "v0.13.13",
           "date": "2026-12-29T03:13:02Z",
