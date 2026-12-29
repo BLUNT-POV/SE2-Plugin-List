@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "Found automatically. Not checked, not tested, not endorsed. Plugins run with full access to your PC: use at your own risk.",
   "plugins": [
     {
@@ -677,6 +677,42 @@
       "textFrom": "readme",
       "versions": [
         {
+          "version": "v0.5.0",
+          "date": "2026-12-28T19:24:27Z",
+          "url": "https://github.com/lanzz/se2-control-panel-fixes/releases/tag/v0.5.0",
+          "files": [
+            {
+              "name": "SE2ControlPanelFixes_v0.5.0.zip",
+              "url": "https://github.com/lanzz/se2-control-panel-fixes/releases/download/v0.5.0/SE2ControlPanelFixes_v0.5.0.zip",
+              "size": 798864
+            }
+          ]
+        },
+        {
+          "version": "v0.4.0",
+          "date": "2026-12-28T15:40:04Z",
+          "url": "https://github.com/lanzz/se2-control-panel-fixes/releases/tag/v0.4.0",
+          "files": [
+            {
+              "name": "SE2ControlPanelFixes_v0.4.0.zip",
+              "url": "https://github.com/lanzz/se2-control-panel-fixes/releases/download/v0.4.0/SE2ControlPanelFixes_v0.4.0.zip",
+              "size": 797199
+            }
+          ]
+        },
+        {
+          "version": "v0.3.0",
+          "date": "2026-12-14T21:33:12Z",
+          "url": "https://github.com/lanzz/se2-control-panel-fixes/releases/tag/v0.3.0",
+          "files": [
+            {
+              "name": "SE2ControlPanelFixes_v0.3.0.zip",
+              "url": "https://github.com/lanzz/se2-control-panel-fixes/releases/download/v0.3.0/SE2ControlPanelFixes_v0.3.0.zip",
+              "size": 787722
+            }
+          ]
+        },
+        {
           "version": "v0.2.1",
           "date": "2026-12-12T20:09:12Z",
           "url": "https://github.com/lanzz/se2-control-panel-fixes/releases/tag/v0.2.1",
@@ -841,6 +877,8 @@
         "environment",
         "plugin",
         "se2",
+        "se2-plugin",
+        "se2prototypes",
         "space-engineers-2",
         "tool"
       ],
@@ -871,6 +909,8 @@
         "interface",
         "plugin",
         "se2",
+        "se2-plugin",
+        "se2prototypes",
         "space-engineers-2"
       ],
       "text": "Space Engineers 2 prototype plugin (SE2GPSControl.dll) that puts you in control of the GPS markers on your HUD, and of the size of the HUD itself.",
@@ -1061,8 +1101,16 @@
       "author": "BLUNT-POV",
       "project": "BLUNT-POV/SE2-POV-Plugin-Manager",
       "page": "https://github.com/BLUNT-POV/SE2-POV-Plugin-Manager",
-      "tags": [],
-      "text": "A plugin loader for Space Engineers 2: a prototype plugin (SE2POVPluginManager.dll) that turns your other plugins on and off from the main menu, without restarting the game.",
+      "tags": [
+        "plugin",
+        "plugin-loader",
+        "plugin-manager",
+        "se2",
+        "se2-plugin",
+        "se2prototypes",
+        "space-engineers-2"
+      ],
+      "text": "A plugin manager for Space Engineers 2. Turn your other plugins on and off from the main menu, without relaunching the game, and browse the plugins other people have made.",
       "textFrom": "readme",
       "versions": [
         {
@@ -1112,6 +1160,8 @@
         "navigation",
         "plugin",
         "se2",
+        "se2-plugin",
+        "se2prototypes",
         "space-engineers-2",
         "wheeled-vehicle"
       ],
@@ -1879,6 +1929,29 @@
       ]
     },
     {
+      "name": "SE2IngotRefining",
+      "author": "JanVanPommes",
+      "project": "JanVanPommes/SE2IngotRefining",
+      "page": "https://github.com/JanVanPommes/SE2IngotRefining",
+      "tags": [],
+      "text": "A Space Engineers 2 gameplay plugin that brings Space Engineers 1–style ore refining into SE2: raw metal and mineral ores must be refined into Ingots before Smelters, Refineries, and Gearforges can manufacture components, tools, consumables, or ammunition from them.",
+      "textFrom": "readme",
+      "versions": [
+        {
+          "version": "v0.1.1",
+          "date": "2026-12-28T10:30:39Z",
+          "url": "https://github.com/JanVanPommes/SE2IngotRefining/releases/tag/v0.1.1",
+          "files": [
+            {
+              "name": "SE2ArcFurnace_v0.1.1.zip",
+              "url": "https://github.com/JanVanPommes/SE2IngotRefining/releases/download/v0.1.1/SE2ArcFurnace_v0.1.1.zip",
+              "size": 862356
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "SE2InventoryManager-v0.1.0",
       "author": "CCBBirdman19",
       "project": "CCBBirdman19/SE2InventoryManager-v0.1.0",
@@ -2012,6 +2085,70 @@
       "text": "SE2 Online is an open source, multiplayer plugin for the Space Engineers 2 game. Unlike some other multiplayer mods (you know who you are), this one doesn't require any licenses to host servers, or any other strange things like that. And best of all, it's Open Source!",
       "textFrom": "description",
       "versions": [
+        {
+          "version": "v1.0.0-beta11",
+          "date": "2026-12-28T07:09:56Z",
+          "url": "https://github.com/yellow5111/SE2Online/releases/tag/v1.0.0-beta11",
+          "files": [
+            {
+              "name": "Y51_SE2Online-1.0.0-beta11.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v1.0.0-beta11/Y51_SE2Online-1.0.0-beta11.zip",
+              "size": 5221829
+            },
+            {
+              "name": "Y51_SE2Online-DedicatedServer-1.0.0-beta11-linux-x64.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v1.0.0-beta11/Y51_SE2Online-DedicatedServer-1.0.0-beta11-linux-x64.zip",
+              "size": 33702233
+            },
+            {
+              "name": "Y51_SE2Online-DedicatedServer-1.0.0-beta11-win-x64.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v1.0.0-beta11/Y51_SE2Online-DedicatedServer-1.0.0-beta11-win-x64.zip",
+              "size": 47775064
+            },
+            {
+              "name": "Y51_SE2Online-ServerSeal-1.0.0-beta11.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v1.0.0-beta11/Y51_SE2Online-ServerSeal-1.0.0-beta11.zip",
+              "size": 49491
+            }
+          ]
+        },
+        {
+          "version": "v0.18.28",
+          "date": "2026-12-28T07:09:54Z",
+          "url": "https://github.com/yellow5111/SE2Online/releases/tag/v0.18.28",
+          "files": [
+            {
+              "name": "Y51_SE2Online-0.18.28.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v0.18.28/Y51_SE2Online-0.18.28.zip",
+              "size": 9972230
+            },
+            {
+              "name": "Y51_SE2Online-DedicatedServer-0.18.28-linux-x64.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v0.18.28/Y51_SE2Online-DedicatedServer-0.18.28-linux-x64.zip",
+              "size": 32106620
+            },
+            {
+              "name": "Y51_SE2Online-DedicatedServer-0.18.28-win-x64.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v0.18.28/Y51_SE2Online-DedicatedServer-0.18.28-win-x64.zip",
+              "size": 45411551
+            },
+            {
+              "name": "Y51_SE2Online-Rcon-1.0.0-win-x64.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v0.18.28/Y51_SE2Online-Rcon-1.0.0-win-x64.zip",
+              "size": 15089319
+            },
+            {
+              "name": "Y51_SE2Online-ServerSeal-0.18.28.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v0.18.28/Y51_SE2Online-ServerSeal-0.18.28.zip",
+              "size": 49480
+            },
+            {
+              "name": "Y51_SE2Online-Source-0.18.28.zip",
+              "url": "https://github.com/yellow5111/SE2Online/releases/download/v0.18.28/Y51_SE2Online-Source-0.18.28.zip",
+              "size": 4396828
+            }
+          ]
+        },
         {
           "version": "v0.18.26",
           "date": "2026-12-18T20:49:49Z",
@@ -3721,6 +3858,171 @@
               "name": "WormholeDrive-0.7.12.zip",
               "url": "https://github.com/skyehosting/WormholeDrive/releases/download/v0.7.12/WormholeDrive-0.7.12.zip",
               "size": 2760665
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "WormholeDrive-dev",
+      "author": "skyehosting",
+      "project": "skyehosting/WormholeDrive-dev",
+      "page": "https://github.com/skyehosting/WormholeDrive-dev",
+      "tags": [],
+      "text": "Tear open a wormhole, fly your ship through a living tunnel, and come out thousands of kilometres away.",
+      "textFrom": "readme",
+      "versions": [
+        {
+          "version": "v0.13.13",
+          "date": "2026-12-29T03:13:02Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.13.13",
+          "files": [
+            {
+              "name": "WormholeDrive-0.13.13.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.13.13/WormholeDrive-0.13.13.zip",
+              "size": 103751862
+            }
+          ]
+        },
+        {
+          "version": "v0.13.12",
+          "date": "2026-12-28T21:48:10Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.13.12",
+          "files": [
+            {
+              "name": "WormholeDrive-0.13.12.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.13.12/WormholeDrive-0.13.12.zip",
+              "size": 103737855
+            }
+          ]
+        },
+        {
+          "version": "v0.10.2",
+          "date": "2026-12-24T16:40:32Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.10.2",
+          "files": [
+            {
+              "name": "WormholeDrive-0.10.2.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.10.2/WormholeDrive-0.10.2.zip",
+              "size": 59931215
+            }
+          ]
+        },
+        {
+          "version": "v0.10.1",
+          "date": "2026-12-24T14:29:55Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.10.1",
+          "files": [
+            {
+              "name": "WormholeDrive-0.10.1.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.10.1/WormholeDrive-0.10.1.zip",
+              "size": 59931123
+            }
+          ]
+        },
+        {
+          "version": "v0.10.0",
+          "date": "2026-12-24T08:56:37Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.10.0",
+          "files": [
+            {
+              "name": "WormholeDrive-0.10.0.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.10.0/WormholeDrive-0.10.0.zip",
+              "size": 59927807
+            }
+          ]
+        },
+        {
+          "version": "v0.9.9",
+          "date": "2026-12-23T22:37:28Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.9.9",
+          "files": [
+            {
+              "name": "WormholeDrive-0.9.9.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.9.9/WormholeDrive-0.9.9.zip",
+              "size": 7846538
+            }
+          ]
+        },
+        {
+          "version": "v0.9.8",
+          "date": "2026-12-23T22:15:59Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.9.8",
+          "files": [
+            {
+              "name": "WormholeDrive-0.9.8.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.9.8/WormholeDrive-0.9.8.zip",
+              "size": 7820233
+            }
+          ]
+        },
+        {
+          "version": "v0.9.7",
+          "date": "2026-12-23T14:09:46Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.9.7",
+          "files": [
+            {
+              "name": "WormholeDrive-0.9.7-old-generator-model.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.9.7/WormholeDrive-0.9.7-old-generator-model.zip",
+              "size": 3361091
+            },
+            {
+              "name": "WormholeDrive-0.9.7.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.9.7/WormholeDrive-0.9.7.zip",
+              "size": 7817005
+            }
+          ]
+        },
+        {
+          "version": "v0.9.6",
+          "date": "2026-12-23T09:16:46Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.9.6",
+          "files": [
+            {
+              "name": "WormholeDrive-0.9.6-old-generator-model.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.9.6/WormholeDrive-0.9.6-old-generator-model.zip",
+              "size": 3350732
+            },
+            {
+              "name": "WormholeDrive-0.9.6.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.9.6/WormholeDrive-0.9.6.zip",
+              "size": 7806835
+            }
+          ]
+        },
+        {
+          "version": "v0.8.33",
+          "date": "2026-12-22T22:50:34Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.8.33",
+          "files": [
+            {
+              "name": "WormholeDrive-0.8.33.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.8.33/WormholeDrive-0.8.33.zip",
+              "size": 3049876
+            }
+          ]
+        },
+        {
+          "version": "v0.8.32",
+          "date": "2026-12-22T16:49:34Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.8.32",
+          "files": [
+            {
+              "name": "WormholeDrive-0.8.32.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.8.32/WormholeDrive-0.8.32.zip",
+              "size": 3040024
+            }
+          ]
+        },
+        {
+          "version": "v0.8.31",
+          "date": "2026-12-22T01:53:41Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.8.31",
+          "files": [
+            {
+              "name": "WormholeDrive-0.8.31.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.8.31/WormholeDrive-0.8.31.zip",
+              "size": 3006976
             }
           ]
         }
