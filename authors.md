@@ -1,6 +1,6 @@
 ## For plugin authors
 
-This list is made from your GitHub page every 6 hours. Change your page, and the list follows at the next scan.
+This list is made fresh daily from your GitHub page. Change your page, and the list follows at the next scan.
 
 As a courtesy:
 
