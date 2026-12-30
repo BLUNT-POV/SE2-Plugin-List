@@ -3932,6 +3932,18 @@
       "textFrom": "readme",
       "versions": [
         {
+          "version": "v0.14.2",
+          "date": "2026-12-30T06:36:02Z",
+          "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.14.2",
+          "files": [
+            {
+              "name": "WormholeDrive-0.14.2.zip",
+              "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/download/v0.14.2/WormholeDrive-0.14.2.zip",
+              "size": 103772256
+            }
+          ]
+        },
+        {
           "version": "v0.14.1",
           "date": "2026-12-30T03:19:19Z",
           "url": "https://github.com/skyehosting/WormholeDrive-dev/releases/tag/v0.14.1",
