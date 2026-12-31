@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "Found automatically. Not checked, not tested, not endorsed. Plugins run with full access to your PC: use at your own risk.",
   "plugins": [
     {
@@ -520,72 +520,6 @@
       ]
     },
     {
-      "name": "SE2-AutoSorter",
-      "author": "udedagame",
-      "project": "udedagame/SE2-AutoSorter",
-      "page": "https://github.com/udedagame/SE2-AutoSorter",
-      "tags": [
-        "csharp",
-        "inventory",
-        "plugin",
-        "sorter",
-        "space-engineers",
-        "space-engineers-2"
-      ],
-      "text": "One click in the terminal inventory: iron goes to iron, nickel to nickel, components to the components container.",
-      "textFrom": "readme",
-      "versions": [
-        {
-          "version": "v0.6.0",
-          "date": "2026-12-01T22:35:55Z",
-          "url": "https://github.com/udedagame/SE2-AutoSorter/releases/tag/v0.6.0",
-          "files": [
-            {
-              "name": "AutoSorter_v0.6.0.zip",
-              "url": "https://github.com/udedagame/SE2-AutoSorter/releases/download/v0.6.0/AutoSorter_v0.6.0.zip",
-              "size": 798836
-            }
-          ]
-        },
-        {
-          "version": "v0.4.1",
-          "date": "2026-11-24T19:07:11Z",
-          "url": "https://github.com/udedagame/SE2-AutoSorter/releases/tag/v0.4.1",
-          "files": [
-            {
-              "name": "AutoSorter-0.4.1.zip",
-              "url": "https://github.com/udedagame/SE2-AutoSorter/releases/download/v0.4.1/AutoSorter-0.4.1.zip",
-              "size": 817578
-            }
-          ]
-        },
-        {
-          "version": "v0.4.0",
-          "date": "2026-11-24T18:44:02Z",
-          "url": "https://github.com/udedagame/SE2-AutoSorter/releases/tag/v0.4.0",
-          "files": [
-            {
-              "name": "AutoSorter-0.4.0.zip",
-              "url": "https://github.com/udedagame/SE2-AutoSorter/releases/download/v0.4.0/AutoSorter-0.4.0.zip",
-              "size": 815211
-            }
-          ]
-        },
-        {
-          "version": "v0.3.0",
-          "date": "2026-11-06T04:45:41Z",
-          "url": "https://github.com/udedagame/SE2-AutoSorter/releases/tag/v0.3.0",
-          "files": [
-            {
-              "name": "AutoSorter-0.3.0.zip",
-              "url": "https://github.com/udedagame/SE2-AutoSorter/releases/download/v0.3.0/AutoSorter-0.3.0.zip",
-              "size": 807938
-            }
-          ]
-        }
-      ]
-    },
-    {
       "name": "SE2-Combat-Director",
       "author": "SuperDK7",
       "project": "SuperDK7/SE2-Combat-Director",
@@ -1006,6 +940,340 @@
               "name": "SE2MarkerCustomization_v0.1.0.zip",
               "url": "https://github.com/lanzz/se2-marker-customization/releases/download/v0.1.0/SE2MarkerCustomization_v0.1.0.zip",
               "size": 757545
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SE2-ModKit",
+      "author": "celticarms",
+      "project": "celticarms/SE2-ModKit",
+      "page": "https://github.com/celticarms/SE2-ModKit",
+      "tags": [],
+      "text": "Native C# modding API, SDK and Block Studio for Space Engineers 2. This independent Windows developer preview uses the SE2ML loader. Existing mods can keep their SE2ML namespace and assembly references.",
+      "textFrom": "readme",
+      "versions": [
+        {
+          "version": "v0.33.4-alpha",
+          "date": "2026-12-31T04:32:36Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.33.4-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.33.4-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.4-alpha/SE2-Player-0.33.4-alpha.zip",
+              "size": 880956
+            },
+            {
+              "name": "SE2SDK-0.33.4-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.4-alpha/SE2SDK-0.33.4-alpha.zip",
+              "size": 13726343
+            }
+          ]
+        },
+        {
+          "version": "v0.33.3-alpha",
+          "date": "2026-12-31T04:20:18Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.33.3-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.33.3-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.3-alpha/SE2-Player-0.33.3-alpha.zip",
+              "size": 868390
+            },
+            {
+              "name": "SE2SDK-0.33.3-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.3-alpha/SE2SDK-0.33.3-alpha.zip",
+              "size": 12377498
+            }
+          ]
+        },
+        {
+          "version": "v0.33.2-alpha",
+          "date": "2026-12-31T04:06:16Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.33.2-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.33.2-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.2-alpha/SE2-Player-0.33.2-alpha.zip",
+              "size": 856030
+            },
+            {
+              "name": "SE2SDK-0.33.2-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.2-alpha/SE2SDK-0.33.2-alpha.zip",
+              "size": 11110469
+            }
+          ]
+        },
+        {
+          "version": "v0.33.1-alpha",
+          "date": "2026-12-31T03:57:17Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.33.1-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.33.1-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.1-alpha/SE2-Player-0.33.1-alpha.zip",
+              "size": 848725
+            },
+            {
+              "name": "SE2SDK-0.33.1-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.1-alpha/SE2SDK-0.33.1-alpha.zip",
+              "size": 9941770
+            }
+          ]
+        },
+        {
+          "version": "v0.33.0-alpha",
+          "date": "2026-12-31T03:24:13Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.33.0-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.33.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.0-alpha/SE2-Player-0.33.0-alpha.zip",
+              "size": 848899
+            },
+            {
+              "name": "SE2SDK-0.33.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.33.0-alpha/SE2SDK-0.33.0-alpha.zip",
+              "size": 9870660
+            }
+          ]
+        },
+        {
+          "version": "v0.32.9-alpha",
+          "date": "2026-12-31T03:09:06Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.9-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.9-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.9-alpha/SE2-Player-0.32.9-alpha.zip",
+              "size": 845675
+            },
+            {
+              "name": "SE2SDK-0.32.9-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.9-alpha/SE2SDK-0.32.9-alpha.zip",
+              "size": 8823183
+            }
+          ]
+        },
+        {
+          "version": "v0.32.8-alpha",
+          "date": "2026-12-31T02:39:42Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.8-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.8-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.8-alpha/SE2-Player-0.32.8-alpha.zip",
+              "size": 842075
+            },
+            {
+              "name": "SE2SDK-0.32.8-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.8-alpha/SE2SDK-0.32.8-alpha.zip",
+              "size": 8766662
+            }
+          ]
+        },
+        {
+          "version": "v0.32.7-alpha",
+          "date": "2026-12-31T02:21:02Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.7-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.7-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.7-alpha/SE2-Player-0.32.7-alpha.zip",
+              "size": 836546
+            },
+            {
+              "name": "SE2SDK-0.32.7-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.7-alpha/SE2SDK-0.32.7-alpha.zip",
+              "size": 7691606
+            }
+          ]
+        },
+        {
+          "version": "v0.32.6-alpha",
+          "date": "2026-12-31T02:08:56Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.6-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.6-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.6-alpha/SE2-Player-0.32.6-alpha.zip",
+              "size": 830005
+            },
+            {
+              "name": "SE2SDK-0.32.6-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.6-alpha/SE2SDK-0.32.6-alpha.zip",
+              "size": 7577996
+            }
+          ]
+        },
+        {
+          "version": "v0.32.5-alpha",
+          "date": "2026-12-31T02:00:46Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.5-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.5-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.5-alpha/SE2-Player-0.32.5-alpha.zip",
+              "size": 825595
+            },
+            {
+              "name": "SE2SDK-0.32.5-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.5-alpha/SE2SDK-0.32.5-alpha.zip",
+              "size": 7505682
+            }
+          ]
+        },
+        {
+          "version": "v0.32.4-alpha",
+          "date": "2026-12-31T01:51:33Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.4-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.4-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.4-alpha/SE2-Player-0.32.4-alpha.zip",
+              "size": 819811
+            },
+            {
+              "name": "SE2SDK-0.32.4-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.4-alpha/SE2SDK-0.32.4-alpha.zip",
+              "size": 6456933
+            }
+          ]
+        },
+        {
+          "version": "v0.32.3-alpha",
+          "date": "2026-12-31T01:38:35Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.3-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.3-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.3-alpha/SE2-Player-0.32.3-alpha.zip",
+              "size": 813268
+            },
+            {
+              "name": "SE2SDK-0.32.3-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.3-alpha/SE2SDK-0.32.3-alpha.zip",
+              "size": 6375518
+            }
+          ]
+        },
+        {
+          "version": "v0.32.2-alpha",
+          "date": "2026-12-31T01:14:26Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.2-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.2-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.2-alpha/SE2-Player-0.32.2-alpha.zip",
+              "size": 805671
+            },
+            {
+              "name": "SE2SDK-0.32.2-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.2-alpha/SE2SDK-0.32.2-alpha.zip",
+              "size": 6295409
+            }
+          ]
+        },
+        {
+          "version": "v0.32.1-alpha",
+          "date": "2026-12-31T01:03:51Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.1-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.1-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.1-alpha/SE2-Player-0.32.1-alpha.zip",
+              "size": 801307
+            },
+            {
+              "name": "SE2SDK-0.32.1-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.1-alpha/SE2SDK-0.32.1-alpha.zip",
+              "size": 6235577
+            }
+          ]
+        },
+        {
+          "version": "v0.32.0-alpha",
+          "date": "2026-12-31T00:47:49Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.32.0-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.32.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.0-alpha/SE2-Player-0.32.0-alpha.zip",
+              "size": 796080
+            },
+            {
+              "name": "SE2SDK-0.32.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.32.0-alpha/SE2SDK-0.32.0-alpha.zip",
+              "size": 6167744
+            }
+          ]
+        },
+        {
+          "version": "v0.31.1-alpha",
+          "date": "2026-12-31T00:27:24Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.31.1-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.31.1-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.31.1-alpha/SE2-Player-0.31.1-alpha.zip",
+              "size": 786555
+            },
+            {
+              "name": "SE2SDK-0.31.1-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.31.1-alpha/SE2SDK-0.31.1-alpha.zip",
+              "size": 6080617
+            }
+          ]
+        },
+        {
+          "version": "v0.31.0-alpha",
+          "date": "2026-12-31T00:10:53Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.31.0-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.31.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.31.0-alpha/SE2-Player-0.31.0-alpha.zip",
+              "size": 786184
+            },
+            {
+              "name": "SE2SDK-0.31.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.31.0-alpha/SE2SDK-0.31.0-alpha.zip",
+              "size": 6070737
+            }
+          ]
+        },
+        {
+          "version": "v0.30.0-alpha",
+          "date": "2026-12-30T23:55:58Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.30.0-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.30.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.30.0-alpha/SE2-Player-0.30.0-alpha.zip",
+              "size": 783284
+            },
+            {
+              "name": "SE2SDK-0.30.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.30.0-alpha/SE2SDK-0.30.0-alpha.zip",
+              "size": 1490585
+            }
+          ]
+        },
+        {
+          "version": "v0.29.0-alpha",
+          "date": "2026-12-30T23:39:49Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.29.0-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.29.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.29.0-alpha/SE2-Player-0.29.0-alpha.zip",
+              "size": 679867
+            },
+            {
+              "name": "SE2SDK-0.29.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.29.0-alpha/SE2SDK-0.29.0-alpha.zip",
+              "size": 1383687
             }
           ]
         }
@@ -2284,6 +2552,48 @@
               "name": "SubspaceDrive-v0.1.0-alpha.zip",
               "url": "https://github.com/ChytilTomas/SE2SubspaceDrive/releases/download/v0.1.0-alpha/SubspaceDrive-v0.1.0-alpha.zip",
               "size": 170237106
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "SE2TetherWorks",
+      "author": "ChytilTomas",
+      "project": "ChytilTomas/SE2TetherWorks",
+      "page": "https://github.com/ChytilTomas/SE2TetherWorks",
+      "tags": [
+        "game-modding",
+        "physics",
+        "plugin",
+        "se2",
+        "space-engineers",
+        "space-engineers-2"
+      ],
+      "text": "Steel cables with real physics for Space Engineers 2. Three winches, three magnetic anchors, and a cable that sags, swings, wraps around edges, and breaks when you ask too much of it.",
+      "textFrom": "readme",
+      "versions": [
+        {
+          "version": "v0.9.1",
+          "date": "2026-12-31T03:03:30Z",
+          "url": "https://github.com/ChytilTomas/SE2TetherWorks/releases/tag/v0.9.1",
+          "files": [
+            {
+              "name": "SE2TetherWorks_v0.9.1.zip",
+              "url": "https://github.com/ChytilTomas/SE2TetherWorks/releases/download/v0.9.1/SE2TetherWorks_v0.9.1.zip",
+              "size": 111076301
+            }
+          ]
+        },
+        {
+          "version": "v0.9.0",
+          "date": "2026-12-30T23:47:11Z",
+          "url": "https://github.com/ChytilTomas/SE2TetherWorks/releases/tag/v0.9.0",
+          "files": [
+            {
+              "name": "SE2TetherWorks_v0.9.0.zip",
+              "url": "https://github.com/ChytilTomas/SE2TetherWorks/releases/download/v0.9.0/SE2TetherWorks_v0.9.0.zip",
+              "size": 111074877
             }
           ]
         }
