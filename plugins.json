@@ -955,6 +955,57 @@
       "textFrom": "readme",
       "versions": [
         {
+          "version": "v0.35.0-alpha",
+          "date": "2026-12-31T16:01:43Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.35.0-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.35.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.0-alpha/SE2-Player-0.35.0-alpha.zip",
+              "size": 946920
+            },
+            {
+              "name": "SE2SDK-0.35.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.0-alpha/SE2SDK-0.35.0-alpha.zip",
+              "size": 21159098
+            }
+          ]
+        },
+        {
+          "version": "v0.34.1-alpha",
+          "date": "2026-12-31T15:44:15Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.34.1-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.34.1-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.34.1-alpha/SE2-Player-0.34.1-alpha.zip",
+              "size": 934278
+            },
+            {
+              "name": "SE2SDK-0.34.1-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.34.1-alpha/SE2SDK-0.34.1-alpha.zip",
+              "size": 19568896
+            }
+          ]
+        },
+        {
+          "version": "v0.34.0-alpha",
+          "date": "2026-12-31T14:58:08Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.34.0-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.34.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.34.0-alpha/SE2-Player-0.34.0-alpha.zip",
+              "size": 923018
+            },
+            {
+              "name": "SE2SDK-0.34.0-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.34.0-alpha/SE2SDK-0.34.0-alpha.zip",
+              "size": 18178872
+            }
+          ]
+        },
+        {
           "version": "v0.33.8-alpha",
           "date": "2026-12-31T05:53:21Z",
           "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.33.8-alpha",
