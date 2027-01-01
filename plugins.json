@@ -955,6 +955,91 @@
       "textFrom": "readme",
       "versions": [
         {
+          "version": "v0.35.11-alpha",
+          "date": "2027-01-01T08:02:51Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.35.11-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.35.11-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.11-alpha/SE2-Player-0.35.11-alpha.zip",
+              "size": 1035702
+            },
+            {
+              "name": "SE2SDK-0.35.11-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.11-alpha/SE2SDK-0.35.11-alpha.zip",
+              "size": 23950242
+            }
+          ]
+        },
+        {
+          "version": "v0.35.10-alpha",
+          "date": "2027-01-01T07:41:44Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.35.10-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.35.10-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.10-alpha/SE2-Player-0.35.10-alpha.zip",
+              "size": 1022294
+            },
+            {
+              "name": "SE2SDK-0.35.10-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.10-alpha/SE2SDK-0.35.10-alpha.zip",
+              "size": 23482412
+            }
+          ]
+        },
+        {
+          "version": "v0.35.9-alpha",
+          "date": "2027-01-01T07:22:55Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.35.9-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.35.9-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.9-alpha/SE2-Player-0.35.9-alpha.zip",
+              "size": 1010219
+            },
+            {
+              "name": "SE2SDK-0.35.9-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.9-alpha/SE2SDK-0.35.9-alpha.zip",
+              "size": 23173234
+            }
+          ]
+        },
+        {
+          "version": "v0.35.8-alpha",
+          "date": "2027-01-01T07:07:05Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.35.8-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.35.8-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.8-alpha/SE2-Player-0.35.8-alpha.zip",
+              "size": 1002095
+            },
+            {
+              "name": "SE2SDK-0.35.8-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.8-alpha/SE2SDK-0.35.8-alpha.zip",
+              "size": 22919223
+            }
+          ]
+        },
+        {
+          "version": "v0.35.7-alpha",
+          "date": "2027-01-01T06:48:23Z",
+          "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.35.7-alpha",
+          "files": [
+            {
+              "name": "SE2-Player-0.35.7-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.7-alpha/SE2-Player-0.35.7-alpha.zip",
+              "size": 994840
+            },
+            {
+              "name": "SE2SDK-0.35.7-alpha.zip",
+              "url": "https://github.com/celticarms/SE2-ModKit/releases/download/v0.35.7-alpha/SE2SDK-0.35.7-alpha.zip",
+              "size": 22669758
+            }
+          ]
+        },
+        {
           "version": "v0.35.6-alpha",
           "date": "2026-12-31T20:51:32Z",
           "url": "https://github.com/celticarms/SE2-ModKit/releases/tag/v0.35.6-alpha",
@@ -2696,6 +2781,18 @@
       "text": "Turn a ship from Space Engineers 2 into a 3D model, with one key. It is a plugin for the Steam version of the game.",
       "textFrom": "readme",
       "versions": [
+        {
+          "version": "v1.1.0",
+          "date": "2027-01-01T06:49:59Z",
+          "url": "https://github.com/srsalisbury/SE2ShipExport/releases/tag/v1.1.0",
+          "files": [
+            {
+              "name": "SE2ShipExport_v1.1.0.zip",
+              "url": "https://github.com/srsalisbury/SE2ShipExport/releases/download/v1.1.0/SE2ShipExport_v1.1.0.zip",
+              "size": 1252414
+            }
+          ]
+        },
         {
           "version": "v1.0.0",
           "date": "2026-12-12T21:29:19Z",
