@@ -6,7 +6,7 @@ This is not made or supported by Keen Software House. You use everything here at
 
 Plugin author? See [For plugin authors](#for-plugin-authors): how to remove or improve your listing.
 
-77 plugins, updated 2026-12-31.
+77 plugins, updated 2027-01-01.
 
 🟡 = older file, may not work with the current game version.
 
